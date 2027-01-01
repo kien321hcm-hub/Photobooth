@@ -321,12 +321,8 @@ function drawArt(ctx, o){
   const m = getArtMetrics(o.frameId, k);
   ctx.save();
   ctx.clearRect(0,0,m.W,m.H);
-  const bg = cacheImg(f.src);
-  if(bg && bg.complete && bg.naturalWidth){
-    ctx.drawImage(bg, 0, 0, m.W, m.H);
-  } else {
-    ctx.fillStyle = '#f5efe6'; ctx.fillRect(0,0,m.W,m.H);
-  }
+
+  ctx.fillStyle = '#f5efe6'; ctx.fillRect(0,0,m.W,m.H);
   for(let i=0;i<m.slots.length;i++){
     const s = m.slots[i];
     const url = o.slots && o.slots[i];
@@ -363,6 +359,11 @@ function drawArt(ctx, o){
     }
     ctx.restore();
   }
+  const bg = cacheImg(f.src);
+  if(bg && bg.complete && bg.naturalWidth){
+    ctx.drawImage(bg, 0, 0, m.W, m.H);
+  } 
+
   if(o.strokes && o.strokes.length){
     ctx.save();
     ctx.lineCap='round'; ctx.lineJoin='round';
