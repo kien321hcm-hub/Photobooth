@@ -18,13 +18,12 @@ console.log('body text head:', (await page.evaluate(() => document.body.innerTex
 console.log('errors so far:', JSON.stringify(errors, null, 1));
 const startBtn = page.locator('button', { hasText: 'Bắt đầu chụp' });
 if (await startBtn.count()) { await startBtn.click(); console.log('clicked welcome start'); }
-await page.waitForSelector('.themetab', { timeout: 15000 });
-
-// Step 1 -> continue to step 2
-const nextBtn = page.locator('button', { hasText: /Vào chụp|Chọn khung|Tiếp/ }).first();
-console.log('step1 buttons:', await page.locator('button').allInnerTexts());
-await nextBtn.click();
-await page.waitForSelector('.themetab', { timeout: 5000 });
+const toFrameBtn = page.locator('button', { hasText: 'Chọn khung' });
+await toFrameBtn.first().waitFor({ timeout: 10000 });
+await toFrameBtn.first().click();
+console.log('clicked Chọn khung -> step 2');
+await page.locator('.themetab', { hasText: 'Khung ảnh' }).waitFor({ timeout: 15000 });
+console.log('step2 buttons:', await page.locator('button').allInnerTexts());
 
 // Step 2: open "Khung ảnh" tab
 const artTab = page.locator('.themetab', { hasText: 'Khung ảnh' });
